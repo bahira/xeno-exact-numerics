@@ -15,7 +15,7 @@ exact `int64` bucket terms. That single identity gives you:
 - **Verifiable inference**: a Freivalds proof in `GF(2^61-1)` catches a 1-bit
   server cheat with probability `1 - 2^-61`.
 
-[![Code](https://img.shields.io/badge/source-xeno--2765%20monorepo%20(private)-blue)]()
+[![Code](https://img.shields.io/badge/source-this%20repository-blue)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ## Why it matters
@@ -48,10 +48,14 @@ order". It also turns a matmul into integer work, which is exactly what
 
 ## Status
 
-Implemented in `usecases/xeno_bucket` and `usecases/xeno_plusultra` of the XENO
-monorepo (private for now), built and run on Windows and Linux. This repository
-is the home for the extracted library (API, property tests, bindings); the
-monorepo is the source of truth until then.
+The sources are published here: `usecases/xeno_bucket/` (the int64 bucket
+accumulator and its AVX2 GEMV) and `usecases/xeno_plusultra/` (the verifiable
+inference and Freivalds prototypes). The monorepo remains the source of truth.
+
+Verified from this tree with MinGW (i7-7660U, 2C/4T): all eight prototypes build
+with `gcc -O2 -mavx2 -mfma -mbmi -mbmi2 -fopenmp ... -lm` (`-lbcrypt` for
+`plus_ultra4`). They are research prototypes with self-checks, not a hardened
+library.
 
 ## License
 
