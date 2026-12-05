@@ -67,10 +67,13 @@ operation order (volatile intermediates), and the check reports
 wrong.
 
 Re-run here under **WSL/Linux** (gcc 13.3), where `plus_ultra4` uses the `memfd`
-JIT path instead of `VirtualAlloc`: #16, #17 and #18 report
-`SHA256=MATCH`, `EXACT` and `memcmp==0: EXACT`, but **#19 does not terminate**
-(killed after 300 s) and #20 was not reached. The MinGW result above is the
-Windows path; the Linux `memfd` path of #19 is not verified here.
+JIT path instead of `VirtualAlloc`: #19 first **hung**. The cause was a real bug:
+in the Linux `stageB` machine code the `jb loop` displacement was copied from the
+Windows variant (`0xED`, -19), but the Linux prologue is 2 bytes shorter, so it
+jumped back to `xor ecx,ecx` (offset 0), resetting the counter every iteration.
+The displacement is now `0xEF` (-17), targeting `mov al,[rdi+rcx]`. All five then
+pass: #16 `SHA256=MATCH`, #17 `EXACT`, #18 `memcmp==0: EXACT`, #19 `EXACT`,
+#20 `Proof=VERIFIED`, `BATCH D4 RC=0`.
 
 ## License
 

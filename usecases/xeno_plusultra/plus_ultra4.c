@@ -167,7 +167,7 @@ static int run_pu19_recursive_2stage_jit(void) {
         0x88, 0x04, 0x0E,             // mov [rsi+rcx], al
         0x48, 0xFF, 0xC1,             // inc rcx
         0x48, 0x83, 0xF9, 0x0E,       // cmp rcx, 14
-        0x72, 0xED,                  // jb loop
+        0x72, 0xEF,                  // jb loop (target = mov al, offset 2; -17)
         0x48, 0x89, 0xD7,             // mov rdi, rdx
         0xFF, 0xE6                   // jmp rsi
     };
