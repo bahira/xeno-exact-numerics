@@ -306,7 +306,7 @@ static int run_pu10_shared_mem_ipc(void) {
         afree(dst);
         _exit(0);
     }
-    size_t off = 0, ctot = 0;
+    size_t off = 0;
     while (off < N) {
         size_t len = (off + 16384 <= N) ? 16384 : (N - off);
         size_t h = atomic_load_explicit(&shm->head, memory_order_relaxed);

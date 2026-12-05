@@ -19,6 +19,7 @@
 #else
 #include <sys/mman.h>
 #include <unistd.h>
+#include <signal.h>
 #endif
 #include <immintrin.h>
 #include <omp.h>
