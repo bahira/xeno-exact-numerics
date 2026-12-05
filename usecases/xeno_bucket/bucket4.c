@@ -244,7 +244,12 @@ static int run_new19_dynamic_sse_jit(void) {
     for (int i = -5000; i < 5000; i++) {
         float x = i * 0.001f;
         float got = fn(x);
-        float exp = (c2 * x + c1) * x + c0;
+        // Same operation order as the emitted mulss/addss sequence: volatile
+        // stops GCC from fusing the reference into FMA, which would make the
+        // comparison meaningless (the JIT has no FMA).
+        volatile float vx = x;
+        volatile float t = c2 * vx; t = t + c1; t = t * vx; t = t + c0;
+        float exp = t;
         double e = fabs((double)got - (double)exp);
         if (e > max_err) max_err = e;
     }

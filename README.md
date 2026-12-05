@@ -57,6 +57,15 @@ with `gcc -O2 -mavx2 -mfma -mbmi -mbmi2 -fopenmp ... -lm` (`-lbcrypt` for
 `plus_ultra4`). They are research prototypes with self-checks, not a hardened
 library.
 
+Re-ran all eight here: each builds and runs, and **all exit RC=0**. One real
+defect was found and fixed in the process: `bucket4.c` #19 reported
+`max|dy|=7.63e-06 -> FAIL`, because the C reference `(c2*x + c1)*x + c0` was
+contracted into FMA by GCC (`-mfma`), while the emitted JIT uses separate
+`mulss`/`addss` with no FMA. The reference is now evaluated with the same
+operation order (volatile intermediates), and the check reports
+`max|dy|=0.00e+00 -> EXACT`. The JIT was always bit-exact; the comparison was
+wrong.
+
 ## License
 
 MIT.
