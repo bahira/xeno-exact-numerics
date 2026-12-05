@@ -15,7 +15,7 @@ exact `int64` bucket terms. That single identity gives you:
 - **Verifiable inference**: a Freivalds proof in `GF(2^61-1)` catches a 1-bit
   server cheat with probability `1 - 2^-61`.
 
-[![Code](https://img.shields.io/badge/source-xeno--2765-blue)](https://github.com/bahira/xeno-2765/tree/main/usecases/xeno_bucket)
+[![Code](https://img.shields.io/badge/source-xeno--2765%20monorepo%20(private)-blue)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ## Why it matters
@@ -48,11 +48,10 @@ order". It also turns a matmul into integer work, which is exactly what
 
 ## Status
 
-Implemented in [`xeno_bucket`](https://github.com/bahira/xeno-2765/tree/main/usecases/xeno_bucket)
-and [`xeno_plusultra`](https://github.com/bahira/xeno-2765/tree/main/usecases/xeno_plusultra)
-in the XENO monorepo, built and run on Windows and Linux. This repository is the
-home for the extracted library (API, property tests, bindings); the monorepo is
-the source of truth until then.
+Implemented in `usecases/xeno_bucket` and `usecases/xeno_plusultra` of the XENO
+monorepo (private for now), built and run on Windows and Linux. This repository
+is the home for the extracted library (API, property tests, bindings); the
+monorepo is the source of truth until then.
 
 ## License
 
