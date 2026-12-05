@@ -66,6 +66,12 @@ operation order (volatile intermediates), and the check reports
 `max|dy|=0.00e+00 -> EXACT`. The JIT was always bit-exact; the comparison was
 wrong.
 
+Re-run here under **WSL/Linux** (gcc 13.3), where `plus_ultra4` uses the `memfd`
+JIT path instead of `VirtualAlloc`: #16, #17 and #18 report
+`SHA256=MATCH`, `EXACT` and `memcmp==0: EXACT`, but **#19 does not terminate**
+(killed after 300 s) and #20 was not reached. The MinGW result above is the
+Windows path; the Linux `memfd` path of #19 is not verified here.
+
 ## License
 
 MIT.
