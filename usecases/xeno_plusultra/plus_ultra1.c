@@ -141,7 +141,7 @@ static int run_pu2_freivalds_zk_proof(void) {
     for (int r = 0; r < ROWS; r++) for (int c = 0; c < COLS; c++) y_srv[r] += (int64_t)W[r * COLS + c] * (int64_t)X[c];
 
     uint64_t r_ch[64];
-    for (int r = 0; r < ROWS; r++) { rng = splitmix64(rng); r_ch[r] = rng & MERSENNE61; }
+    for (int r = 0; r < ROWS; r++) { rng = splitmix64(rng); r_ch[r] = rng % MERSENNE61; }
 
     uint64_t lhs_honest = 0, rhs = 0;
     for (int r = 0; r < ROWS; r++) lhs_honest = mod_m61((__int128)lhs_honest + (__int128)r_ch[r] * (__int128)y_srv[r]);
