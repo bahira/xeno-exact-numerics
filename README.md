@@ -75,6 +75,11 @@ The displacement is now `0xEF` (-17), targeting `mov al,[rdi+rcx]`. All five the
 pass: #16 `SHA256=MATCH`, #17 `EXACT`, #18 `memcmp==0: EXACT`, #19 `EXACT`,
 #20 `Proof=VERIFIED`, `BATCH D4 RC=0`.
 
+### Uniform `F_p` Sampling Fix (`f66cd4e`) & Production Receipts
+
+- **Fixed in `plus_ultra1.c` (`f66cd4e`):** replaced `rng & MERSENNE61` with `rng % MERSENNE61` for exact `Uniform(F_{2^61-1})` sampling (`BATCH D1 RC=0`; binary `{0,1}` challenges miss ~50% of single-entry forgeries).
+- **Production CLI & PyTorch hook:** for OS CSPRNG (`getrandom` / `BCryptGenRandom`), post-commitment SHA-256 receipts, BF16 subnormal `2^134` embedding, and live PyTorch `bfloat16` hooks, see [`xeno-algebraic-jewels`](https://github.com/bahira/xeno-algebraic-jewels) (`apps/xeno_receipt_cli.c`, `python/xeno_receipt_torch.py`).
+
 ## License
 
 MIT.

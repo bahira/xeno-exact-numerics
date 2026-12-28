@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  exact-numerics:
+    name: GCC AVX2/FMA verification (plus_ultra1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile & run plus_ultra1.c
+        run: |
+          gcc -O3 -mavx2 -mbmi2 -mfma -ffp-contract=off usecases/xeno_plusultra/plus_ultra1.c -lm -o /tmp/plus_ultra1
+          /tmp/plus_ultra1
